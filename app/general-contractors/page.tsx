@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Shell } from "@/components/site/Shell";
 import { PageHero } from "@/components/site/PageHero";
-import { Section, Eyebrow, Heading } from "@/components/site/Section";
-import { TealBand } from "@/components/site/TealBand";
+import { Section, Eyebrow, Heading, Lede } from "@/components/site/Section";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
 import { FaqJsonLd, type FaqItem } from "@/components/seo/FaqJsonLd";
@@ -15,10 +13,11 @@ import { trades, tradeHref, GC_PATH } from "@/lib/trades";
 import {
   AUDIT_CTA,
   AUDIT_OFFER,
-  CALL_CTA,
+  BACK_OFFICE_PATH,
   SERVICE_TYPE,
   SITE_URL,
   SLOGAN,
+  TALK_FIRST_CTA,
 } from "@/lib/site";
 
 const TITLE = "Software Integration for General Contractors";
@@ -169,38 +168,33 @@ export default function ConstructionPage() {
           headlineAccent="met."
           sub="General contractors and specialty subs run more systems than anyone, and fewer of them are connected. We wire the stack you already pay for together, set up what is missing, and build the rest."
           primaryCta={AUDIT_CTA}
-          secondaryCta={CALL_CTA}
-          image="/brand/stock/van-job.jpg"
-          imageAlt="Contractor van parked at a job site"
-          priority
+          secondaryCta={TALK_FIRST_CTA}
         />
 
         {/* Why a contractor's stack is different */}
-        <Section>
-          <div className="max-w-3xl">
-            <Eyebrow>Why construction is its own problem</Eyebrow>
-            <Heading>More systems, more parties, and a job that lasts months.</Heading>
-            <div className="mt-6 flex flex-col gap-5 font-sans text-lg leading-relaxed text-body">
-              <p>
-                A service shop loses work in an afternoon: the phone rings, no
-                one picks up, the job goes elsewhere. A contractor loses it over
-                a quarter — in a change that never got priced, a submittal that
-                sat, a cost code that meant two different things in two systems.
-              </p>
-              <p>
-                That is a harder problem, and it is almost never solved by
-                buying another platform. It is solved by making the plan room,
-                the estimating system, the project system, and the ledger agree
-                on what a job is.
-              </p>
-            </div>
+        <Section tone="sand">
+          <Eyebrow>Why construction is its own problem</Eyebrow>
+          <Heading>More systems, more parties, and a job that lasts months.</Heading>
+          <div className="mt-6 flex flex-col gap-5 font-sans text-[17px] md:text-lg leading-relaxed text-body">
+            <p>
+              A service shop loses work in an afternoon: the phone rings, no
+              one picks up, the job goes elsewhere. A contractor loses it over
+              a quarter — in a change that never got priced, a submittal that
+              sat, a cost code that meant two different things in two systems.
+            </p>
+            <p>
+              That is a harder problem, and it is almost never solved by buying
+              another platform. It is solved by making the plan room, the
+              estimating system, the project system, and the ledger agree on
+              what a job is.
+            </p>
           </div>
 
-          <ul className="mt-12 grid md:grid-cols-2 gap-5">
+          <ul className="mt-10 flex flex-col divide-y divide-primary/15 border-y border-primary/15">
             {seams.map((seam) => (
               <li
                 key={seam}
-                className="rounded-2xl border border-primary/15 bg-white p-7 font-sans text-[15px] leading-relaxed text-body"
+                className="py-5 font-sans text-[15px] leading-relaxed text-body"
               >
                 {seam}
               </li>
@@ -209,91 +203,67 @@ export default function ConstructionPage() {
         </Section>
 
         {/* What we build for contractors */}
-        <TealBand innerClassName="py-20 md:py-28">
-          <div className="max-w-3xl">
-            <span className="label-caps block font-sans text-accent">
-              What we connect and build
-            </span>
-            <h2 className="mt-4 font-heading font-bold tracking-tight text-3xl md:text-[2.75rem] md:leading-[1.1]">
-              One record of a job, from bid to{" "}
-              <span className="text-accent">closeout.</span>
-            </h2>
-            <p className="mt-6 font-sans text-lg leading-relaxed text-white/80">
-              Built on the systems you already run, in accounts you own, with
-              the approval gates where you want them.
-            </p>
-          </div>
+        <Section>
+          <Eyebrow>What we connect and build</Eyebrow>
+          <Heading>One record of a job, from bid to closeout.</Heading>
+          <Lede>
+            Built on the systems you already run, in accounts you own, with the
+            approval gates where you want them.
+          </Lede>
 
-          <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
             {work.map((item) => (
-              <div key={item.title}>
-                <h3 className="font-heading font-semibold text-xl text-accent">
+              <div
+                key={item.title}
+                className="rounded-2xl border border-primary/15 bg-white p-7"
+              >
+                <h3 className="font-heading font-bold text-lg text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-3 font-sans text-[15px] leading-relaxed text-white/80">
+                <p className="mt-3 font-sans text-[15px] leading-relaxed text-body">
                   {item.desc}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 border-t border-white/15 pt-10">
-            <span className="label-caps block font-sans text-accent">
-              Systems we work in
-            </span>
+          <div className="mt-12 border-t border-primary/15 pt-8">
+            <Eyebrow>Systems we work in</Eyebrow>
             <div className="mt-5">
               <SystemChips groups={constructionGroups} />
             </div>
-            <div className="mt-9">
-              <Button href="/integrations" variant="peach">
+            <div className="mt-8">
+              <Button href={BACK_OFFICE_PATH} variant="primary">
                 How we connect a stack
               </Button>
             </div>
           </div>
-        </TealBand>
+        </Section>
 
         {/* How to start */}
         <Section tone="sand">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Eyebrow>How to start</Eyebrow>
-              <Heading>Map the stack first. Quote the work after.</Heading>
-              <div className="mt-6 flex flex-col gap-5 font-sans text-lg leading-relaxed text-body">
-                <p>
-                  The {AUDIT_OFFER} is the only published price on this site. A
-                  working session on how a job moves from bid to closeout
-                  through every system it touches, then written findings: your
-                  systems inventory, where the same information gets retyped,
-                  and the connections worth making first.
-                </p>
-                <p>
-                  The build and the embedded engagement are quoted off those
-                  findings. You keep the document whether or not we do the work.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-col sm:flex-row gap-3">
-                <Button href={AUDIT_CTA.href} variant="teal">
-                  {AUDIT_CTA.label}
-                </Button>
-                <Button
-                  href="/embedded"
-                  variant="teal"
-                  className="bg-transparent text-primary border border-primary/25 hover:bg-primary/5 hover:text-primary"
-                >
-                  Or embed with us
-                </Button>
-              </div>
-            </div>
-
-            <div className="relative aspect-4/3 rounded-3xl overflow-hidden">
-              <Image
-                src="/brand/beach-aerial.jpg"
-                alt="Aerial view of a shoreline"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+          <Eyebrow>How to start</Eyebrow>
+          <Heading>Map the stack first. Quote the work after.</Heading>
+          <div className="mt-6 flex flex-col gap-5 font-sans text-[17px] md:text-lg leading-relaxed text-body">
+            <p>
+              The {AUDIT_OFFER} is the only published price on this site. A
+              working session on how a job moves from bid to closeout through
+              every system it touches, then written findings: your systems
+              inventory, where the same information gets retyped, and the
+              connections worth making first.
+            </p>
+            <p>
+              The work after it is quoted off those findings. You keep the
+              document whether or not we do the work.
+            </p>
+          </div>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Button href={AUDIT_CTA.href} variant="primary">
+              {AUDIT_CTA.label}
+            </Button>
+            <Button href={`${BACK_OFFICE_PATH}#keep-it-running`} variant="outline">
+              Or have us keep it running
+            </Button>
           </div>
         </Section>
 
@@ -301,17 +271,17 @@ export default function ConstructionPage() {
         <Section>
           <Eyebrow>Also serving</Eyebrow>
           <Heading>Trade and home service shops.</Heading>
-          <p className="mt-6 max-w-3xl font-sans text-lg leading-relaxed text-body">
+          <Lede>
             If you run service work alongside the projects, the trade pages
             cover that side of it — the phone, the dispatch board, and the
             follow-up.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          </Lede>
+          <div className="mt-8 flex flex-wrap gap-2.5">
             {trades.map((trade) => (
               <Link
                 key={trade.slug}
                 href={tradeHref(trade.slug)}
-                className="rounded-full border border-primary/25 bg-white px-5 py-2.5 font-sans font-medium text-[15px] text-primary transition-colors hover:bg-primary hover:text-white"
+                className="rounded-xl border border-primary/25 bg-white px-4 py-2 font-sans font-medium text-[15px] text-primary transition-colors hover:bg-primary hover:text-white"
               >
                 {trade.label}
               </Link>

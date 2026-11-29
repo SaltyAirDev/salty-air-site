@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell } from "@/components/site/Shell";
 import { PageHero } from "@/components/site/PageHero";
-import { Section, Eyebrow, Heading } from "@/components/site/Section";
-import { TealBand } from "@/components/site/TealBand";
+import { Section, Eyebrow, Heading, Lede } from "@/components/site/Section";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
 import { FaqJsonLd, type FaqItem } from "@/components/seo/FaqJsonLd";
+import { Workstreams } from "@/components/site/Workstreams";
 import { Button } from "@/components/ui/Button";
+import { auditDeliverables } from "@/lib/offers";
 import { GC_PATH, tradeHref } from "@/lib/trades";
 import {
   AUDIT_CHECKOUT_URL,
@@ -18,8 +19,9 @@ import {
   AUDIT_PRICE,
   AUDIT_SESSION,
   AUDIT_TURNAROUND,
-  CALENDAR_URL,
   CALL_CTA,
+  MARKETING_WORKSTREAM_ENABLED,
+  SHS_NAME,
   SITE_URL,
 } from "@/lib/site";
 
@@ -38,9 +40,9 @@ import {
  * rather than the hero.
  */
 
-const TITLE = `${AUDIT_PRICE} ${AUDIT_NAME} for Trades & GCs`;
+const TITLE = `${AUDIT_PRICE} ${AUDIT_NAME} for Trades & Local Service Businesses`;
 const DESCRIPTION =
-  "A $499 Integration Audit maps the software you pay for, finds where your team retypes data, and ranks what to connect first. For trades and GCs.";
+  "A $499 Integration Audit maps the software you pay for, finds where your team retypes data, and ranks what to fix first. For trades, GCs and local service businesses.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
     "integration audit",
     "contractor software audit",
     "tech stack audit for contractors",
-    "systems integration for contractors",
+    "ai back office audit",
     "connect Housecall Pro to QuickBooks",
     "Procore QuickBooks integration",
   ],
@@ -62,80 +64,6 @@ export const metadata: Metadata = {
     siteName: "Salty Air",
   },
 };
-
-/** What the $499 buys. Five deliverables, nothing implied beyond them. */
-const deliverables = [
-  {
-    title: "Systems inventory",
-    desc: "A written list of every piece of software the business pays for, and — separately — what your team actually uses. The two lists are rarely the same, and the gap is usually the first thing worth acting on.",
-  },
-  {
-    title: "Integration and double-entry map",
-    desc: "A diagram and a written walkthrough of how information moves through your business, marking every point where somebody retypes data that already exists somewhere else. Estimating, CRM, scheduling, accounting, phones.",
-  },
-  {
-    title: "Priority connection list",
-    desc: "The top three to five fixes, ranked. For each one: what connects to what, and whether it is a connector you already pay for, a setup nobody turned on, or something that has to be built.",
-  },
-  {
-    title: "Written findings and a working session",
-    desc: `A working session of ${AUDIT_SESSION} with you and whoever actually runs the office — screen share through the systems, following one real job end to end — then the findings as a written document.`,
-  },
-  {
-    title: `Delivered in ${AUDIT_TURNAROUND}`,
-    desc: `The document lands within ${AUDIT_TURNAROUND} of the working session. If there is work worth doing, it outlines what that work would cover, and we go through the number with you directly.`,
-  },
-];
-
-/**
- * The same five deliverables as above, cut to a line each for the hero card.
- * The long-form section below is the source of truth; this is the glance
- * version a visitor reads before scrolling, so the two must stay in step.
- */
-const heroDeliverables = [
-  "Systems inventory",
-  "Double-entry and integration map",
-  "Top three to five priority connections",
-  `Written findings and a working session of ${AUDIT_SESSION}`,
-  `Delivered in ${AUDIT_TURNAROUND}`,
-];
-
-/**
- * Fills the right half of the hero on desktop, where a photograph sits on the
- * other pages. A translucent card on the teal band rather than a solid one —
- * the grain reads through it, so it belongs to the band instead of covering
- * it. Drops below the copy on mobile (see PageHero's `aside`).
- */
-function HeroDeliverablesCard() {
-  return (
-    <div className="rounded-3xl border border-white/20 bg-white/[0.07] p-8 md:p-9 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.75)]">
-      <span className="label-caps block font-sans text-accent">
-        What the {AUDIT_PRICE} buys
-      </span>
-      <p className="mt-3 font-heading font-bold text-xl leading-snug text-white">
-        Five deliverables, all of them in writing.
-      </p>
-
-      <ol className="mt-7 flex flex-col divide-y divide-white/15">
-        {heroDeliverables.map((item, i) => (
-          <li key={item} className="flex items-baseline gap-4 py-3.5 first:pt-0">
-            <span className="label-caps shrink-0 font-sans text-accent">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="font-sans text-[15px] leading-snug text-white/90">
-              {item}
-            </span>
-          </li>
-        ))}
-      </ol>
-
-      <p className="mt-6 border-t border-white/15 pt-5 font-sans text-[13px] leading-relaxed text-white/65">
-        Fixed scope, fixed price. The document is yours to keep and act on,
-        with us or without us.
-      </p>
-    </div>
-  );
-}
 
 /** How the engagement runs, start to finish. */
 const steps = [
@@ -153,7 +81,7 @@ const steps = [
   },
   {
     title: `Written findings, within ${AUDIT_TURNAROUND}`,
-    desc: "The inventory, the map, and the ranked list of what to connect first — in writing, so you can hand it to anyone.",
+    desc: "The inventory, the map, and the ranked list of what to fix first — in writing, so you can hand it to anyone.",
   },
   {
     title: "Decide",
@@ -163,11 +91,11 @@ const steps = [
 
 /**
  * FAQ. The credit question is answered here now that the terms are settled:
- * the audit fee comes off a build or a retainer signed within
- * AUDIT_CREDIT_DAYS of the findings — counted from the findings, not from
- * payment. The ownership/IP language is the one question still deliberately
- * absent — it lives on /terms, pending confirmation, and an unanswered
- * question is better off the page than on it as a placeholder.
+ * the audit fee comes off work signed within AUDIT_CREDIT_DAYS of the findings
+ * — counted from the findings, not from payment. The ownership/IP language is
+ * the one question still deliberately absent — it lives on /terms, pending
+ * confirmation, and an unanswered question is better off the page than on it
+ * as a placeholder.
  */
 const faqItems: FaqItem[] = [
   {
@@ -184,11 +112,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: `Is the ${AUDIT_PRICE} credited toward the work after?`,
-    a: `Yes. If you sign for a build or a retainer within ${AUDIT_CREDIT_DAYS} days of the findings, we credit the ${AUDIT_PRICE} toward it. If you do not, the document is still yours to keep and act on.`,
+    a: `Yes. If you sign for the work within ${AUDIT_CREDIT_DAYS} days of the findings landing, we credit the ${AUDIT_PRICE} toward it. If you do not, the document is still yours to keep and act on.`,
   },
   {
     q: "What does the work after the audit cost?",
     a: "We quote it after the audit. We do not publish a range, because a number given before we have seen your stack would be a guess.",
+  },
+  {
+    q: "Is this only for trades?",
+    a: "Trades and GCs are most of it, and the examples on this site are written in their language. Restaurants and other local service businesses have the same leaks, though — missed calls, slow follow-up, reviews nobody asks for — and the audit works the same way on them.",
   },
   {
     q: "What if the audit says we do not need you?",
@@ -198,7 +130,7 @@ const faqItems: FaqItem[] = [
 
 const audiences = [
   {
-    label: "Trades",
+    label: "Trades & home services",
     heading: "Electrical, plumbing, HVAC, roofing, landscaping, handyman",
     desc: "You are on Housecall Pro, Jobber, or ServiceTitan, with QuickBooks and a phone system that do not quite line up, and the same job gets typed in more than once.",
     links: [
@@ -226,10 +158,11 @@ export default function AuditPage() {
         provider: { "@id": `${SITE_URL}/#organization` },
         audience: {
           "@type": "BusinessAudience",
-          audienceType: "Trade contractors and general contractors",
+          audienceType:
+            "Trade contractors, general contractors and local service businesses",
         },
         description:
-          "A $499 audit that maps the software a contractor already pays for, identifies where data is retyped between systems, and ranks which connections to make first.",
+          "A $499 audit that maps the software a business already pays for, identifies where data is retyped between systems, and ranks which fixes to make first.",
         url: `${SITE_URL}${AUDIT_PATH}`,
         offers: {
           "@type": "Offer",
@@ -268,135 +201,104 @@ export default function AuditPage() {
           eyebrow="Start here"
           headline={`The ${AUDIT_PRICE} Integration`}
           headlineAccent="Audit"
-          sub="We connect the systems you already pay for."
+          sub="One working session on every system in the business, then a written map of your own stack: what you pay for, where work falls between systems, and what to fix first."
           primaryCta={CALL_CTA}
           secondaryCta={{ label: `Pay ${AUDIT_PRICE} now`, href: AUDIT_CHECKOUT_URL }}
-          aside={<HeroDeliverablesCard />}
-        >
-          <p className="mt-6 font-sans text-[15px] leading-relaxed text-white/70 max-w-xl">
-            Twenty minutes on the call, and we will confirm it is a fit before
-            you pay anything. Already decided? Pay the {AUDIT_PRICE} and we will
-            schedule the working session.
-          </p>
-
-          <div className="mt-10 border-t border-white/15 pt-8 max-w-xl flex flex-col gap-5 font-sans text-base leading-relaxed text-white/80">
-            <p>
-              Most contractors we meet already own the software they need and
-              use a fraction of what they pay for, because none of it talks to
-              the rest. The audit is how we find out what is actually going on
-              in your business before anyone talks about building anything.
-            </p>
-            <p>
-              One working session. A written map of your stack, every place your
-              team retypes data, and a ranked list of what to connect first,
-              within {AUDIT_TURNAROUND}.
-            </p>
-          </div>
-        </PageHero>
+          footnote={`Twenty minutes on the call, and we will confirm it is a fit before you pay anything. Already decided? Pay the ${AUDIT_PRICE} below and we will schedule the working session.`}
+        />
 
         {/* What the $499 buys */}
-        <Section>
-          <div className="max-w-3xl">
-            <Eyebrow>What you get</Eyebrow>
-            <Heading>Five things, all of them in writing.</Heading>
-            <p className="mt-6 font-sans text-lg leading-relaxed text-body">
-              The {AUDIT_OFFER} is a fixed piece of work with a fixed price.
-              This is the whole of it.
-            </p>
-          </div>
+        <Section tone="sand">
+          <Eyebrow>What you get</Eyebrow>
+          <Heading>Five things, all of them in writing.</Heading>
+          <Lede>
+            The {AUDIT_OFFER} is a fixed piece of work with a fixed price. This
+            is the whole of it.
+          </Lede>
 
-          <ol className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {deliverables.map((item, i) => (
-              <li
-                key={item.title}
-                className="rounded-3xl border border-primary/15 bg-seafoam/25 p-8 flex flex-col"
-              >
+          <ol className="mt-12 flex flex-col divide-y divide-primary/15 border-y border-primary/15">
+            {auditDeliverables.map((item, i) => (
+              <li key={item.title} className="py-6">
                 <span className="label-caps font-sans text-primary/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 font-heading font-bold text-xl text-ink">
+                <h3 className="mt-2 font-heading font-bold text-lg text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-4 font-sans text-[15px] leading-relaxed text-body">
+                <p className="mt-2 font-sans text-[15px] leading-relaxed text-body">
                   {item.desc}
                 </p>
               </li>
             ))}
           </ol>
 
-          <p className="mt-10 max-w-3xl font-heading font-semibold text-xl leading-snug text-ink">
+          <p className="mt-10 font-heading font-semibold text-lg leading-snug text-ink">
             If the audit tells you the fix is to turn on something you are
             already paying for, that is what it will say. We would rather tell
             you that than sell you a project.
           </p>
-        </Section>
 
-        {/* How it works */}
-        <TealBand innerClassName="py-20 md:py-28">
-          <div className="max-w-3xl">
-            <span className="label-caps block font-sans text-accent">
-              How it works
-            </span>
-            <h2 className="mt-4 font-heading font-bold tracking-tight text-3xl md:text-[2.75rem] md:leading-[1.1]">
-              A call, a working session, and a document in{" "}
-              <span className="text-accent">{AUDIT_TURNAROUND}.</span>
-            </h2>
-          </div>
-
-          <ol className="mt-14 grid md:grid-cols-3 lg:grid-cols-5 gap-8">
-            {steps.map((step, i) => (
-              <li key={step.title}>
-                <span className="label-caps font-sans text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-heading font-semibold text-lg">
-                  {step.title}
-                </h3>
-                <p className="mt-3 font-sans text-[15px] leading-relaxed text-white/80">
-                  {step.desc}
-                </p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-14 border-t border-white/15 pt-10 flex flex-col sm:flex-row gap-3">
-            <Button href={CALENDAR_URL} variant="peach">
-              Book a call
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Button href={CALL_CTA.href} variant="primary">
+              {CALL_CTA.label}
             </Button>
             <Button href={AUDIT_CHECKOUT_URL} variant="outline">
               Pay {AUDIT_PRICE} now
             </Button>
           </div>
-        </TealBand>
+        </Section>
+
+        {/* How it works */}
+        <Section>
+          <Eyebrow>How it works</Eyebrow>
+          <Heading>A call, a working session, and a document in {AUDIT_TURNAROUND}.</Heading>
+
+          <ol className="mt-12 flex flex-col">
+            {steps.map((step, i) => (
+              <li
+                key={step.title}
+                className="border-t border-primary/15 py-6 first:pt-0 first:border-t-0"
+              >
+                <span className="label-caps font-sans text-primary/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2 font-heading font-bold text-lg text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-2 font-sans text-[15px] leading-relaxed text-body">
+                  {step.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Section>
 
         {/* Who it's for */}
         <Section tone="sand">
-          <div className="max-w-3xl">
-            <Eyebrow>Who this is for</Eyebrow>
-            <Heading>Trade shops and general contractors, both.</Heading>
-          </div>
+          <Eyebrow>Who this is for</Eyebrow>
+          <Heading>Trade shops, contractors, and local service businesses.</Heading>
 
-          <div className="mt-12 grid md:grid-cols-2 gap-6">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
             {audiences.map((audience) => (
               <div
                 key={audience.label}
-                className="rounded-3xl border border-primary/15 bg-white p-8 md:p-10 flex flex-col"
+                className="flex flex-col rounded-2xl border border-primary/15 bg-white p-7"
               >
                 <span className="label-caps font-sans text-primary/60">
                   {audience.label}
                 </span>
-                <h3 className="mt-3 font-heading font-bold text-2xl text-ink">
+                <h3 className="mt-2 font-heading font-bold text-lg text-ink">
                   {audience.heading}
                 </h3>
-                <p className="mt-4 font-sans text-[15px] leading-relaxed text-body">
+                <p className="mt-3 font-sans text-[15px] leading-relaxed text-body">
                   {audience.desc}
                 </p>
-                <div className="mt-auto pt-7 flex flex-wrap gap-3">
+                <div className="mt-auto pt-6 flex flex-wrap gap-2.5">
                   {audience.links.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="rounded-full border border-primary/25 px-5 py-2.5 font-sans font-medium text-[15px] text-primary transition-colors hover:bg-primary hover:text-white"
+                      className="rounded-xl border border-primary/25 px-4 py-2 font-sans font-medium text-[15px] text-primary transition-colors hover:bg-primary hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -406,26 +308,29 @@ export default function AuditPage() {
             ))}
           </div>
 
-          <div className="mt-6 grid lg:grid-cols-2 gap-6">
-            <div className="rounded-3xl border border-primary/15 bg-white p-8">
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-primary/15 bg-white p-7">
               <h3 className="font-heading font-bold text-lg text-ink">
                 It is the right fit if
               </h3>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-body">
-                You run a trade, home service, or construction business, you
-                already run real software, and nobody on payroll owns it. It is
-                probably not the right fit if you are pre-software, if you are
-                happy with how everything runs, or if you want someone to pick a
-                brand-new platform and migrate you onto it.
+                You run a trade, home service, construction or local service
+                business, you already run real software, and nobody on payroll
+                owns it. It is probably not the right fit if you are
+                pre-software, if you are happy with how everything runs, or if
+                you want someone to pick a brand-new platform and migrate you
+                onto it.
               </p>
             </div>
-            <div className="rounded-3xl bg-seafoam/35 p-8">
+            <div className="rounded-2xl bg-seafoam/35 p-7">
               <h3 className="font-heading font-bold text-lg text-teal-deep">
                 Most owners call us when
               </h3>
               <ul className="mt-3 flex flex-col gap-2.5 font-sans text-[15px] leading-relaxed text-teal-deep/90">
                 <li>You just bought a new platform and it is not landing</li>
-                <li>You opened a second location and nothing scaled with it</li>
+                <li>
+                  You opened another office and nothing scaled with it
+                </li>
                 <li>
                   Your ops person left and took the system knowledge with them
                 </li>
@@ -434,8 +339,7 @@ export default function AuditPage() {
             </div>
           </div>
 
-          {/* Reassurance strip */}
-          <ul className="mt-6 rounded-3xl bg-primary px-8 py-7 grid md:grid-cols-3 gap-4 font-sans text-[15px] text-white/90">
+          <ul className="mt-5 rounded-2xl bg-primary px-7 py-6 grid gap-3 md:grid-cols-3 font-sans text-[15px] text-white/90">
             <li>No new software to buy</li>
             <li>No long contract to start</li>
             <li>If the fix is free, we will tell you it is free</li>
@@ -444,64 +348,57 @@ export default function AuditPage() {
 
         {/* After the audit — no figures of any kind in this section */}
         <Section>
-          <div className="max-w-3xl">
-            <Eyebrow>What happens after</Eyebrow>
-            <Heading>We quote the work once we have seen the stack.</Heading>
-            <div className="mt-6 flex flex-col gap-5 font-sans text-lg leading-relaxed text-body">
-              <p>
-                Most owners find there is work worth doing. If so, we will quote
-                it — a fixed-scope build with one named outcome, or ongoing
-                embedded work where we own the stack and keep shipping.
-              </p>
-              <p>
-                We quote that <strong>after</strong> the audit, because quoting
-                it before would be guessing. The {AUDIT_PRICE} is the only price
-                we publish, and it stays that way on purpose.
-              </p>
-              <p>
-                If you sign for a build or a retainer within{" "}
-                {AUDIT_CREDIT_DAYS} days of the findings, we credit the {AUDIT_PRICE} toward it — so the audit
-                costs you nothing if it leads to work.
-              </p>
-              <p>
-                And if the audit says the answer is to fix two settings and
-                cancel a subscription, you will have that in writing and you can
-                go do it.
-              </p>
-            </div>
-            <div className="mt-9 flex flex-col sm:flex-row gap-3">
-              <Button href="/integrations" variant="teal">
-                What we connect
-              </Button>
-              <Button
-                href="/embedded"
-                variant="teal"
-                className="bg-transparent text-primary border border-primary/25 hover:bg-primary/5 hover:text-primary"
-              >
-                How embedding works
-              </Button>
-            </div>
+          <Eyebrow>What happens after</Eyebrow>
+          <Heading>
+            {MARKETING_WORKSTREAM_ENABLED
+              ? "Two workstreams. The findings say which comes first."
+              : "We quote the work once we have seen the stack."}
+          </Heading>
+          <Lede>
+            {MARKETING_WORKSTREAM_ENABLED
+              ? "Most owners find there is work worth doing. It falls into one of two workstreams, and the findings say which one is costing you more right now."
+              : "Most owners find there is work worth doing. We quote it off the findings — a scope with a named outcome, plus ongoing support if you want somebody on the hook once it is live."}
+          </Lede>
+
+          <div className="mt-10">
+            <Workstreams />
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 font-sans text-[15px] leading-relaxed text-body">
+            <p>
+              We quote that <strong>after</strong> the audit, because quoting it
+              before would be guessing. The {AUDIT_PRICE} is the only price we
+              publish, and it stays that way on purpose.
+            </p>
+            <p>
+              If you sign within {AUDIT_CREDIT_DAYS} days of the findings
+              landing, we credit the {AUDIT_PRICE} toward the work — so the
+              audit costs you nothing if it leads to work.
+            </p>
+            <p>
+              And if the audit says the answer is to fix two settings and cancel
+              a subscription, you will have that in writing and you can go do
+              it.
+            </p>
           </div>
         </Section>
 
         {/* Proof — a fact, with no metrics attached to it */}
         <Section tone="sand">
-          <div className="max-w-3xl">
-            <Eyebrow>Work we have done</Eyebrow>
-            <Heading>A stack we built and still run.</Heading>
-            <p className="mt-6 font-sans text-lg leading-relaxed text-body">
-              We built and run the back office and systems for Salty Home
-              Services, our own home services company — AI answering and
-              missed-call text-back, web leads into Housecall Pro, estimate
-              follow-up, review requests, and their website. We did not advise
-              on it. We built it, and we still run it.
-            </p>
-            <div className="mt-9">
-              <Button href="/case-studies/salty-home-services" variant="teal">
-                Read the case study
-              </Button>
-            </div>
-          </div>
+          <Eyebrow>Work we have done</Eyebrow>
+          <Heading>A stack we built and still run.</Heading>
+          <Lede>
+            We built and run the back office and systems for {SHS_NAME}, our own
+            home services company — AI answering and missed-call text-back, web
+            leads into Housecall Pro, estimate follow-up, review requests, and
+            their website. We did not advise on it. We built it, and we still
+            run it.
+          </Lede>
+          <p className="mt-8">
+            <Button href="/case-studies/salty-home-services" variant="primary">
+              Read the case study
+            </Button>
+          </p>
         </Section>
 
         <Faq

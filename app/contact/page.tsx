@@ -16,7 +16,7 @@ import {
 
 const TITLE = "Contact";
 const DESCRIPTION =
-  "Tell us what systems you run, or book a call. Salty Air connects the systems trades, home services, and construction businesses already pay for.";
+  "Tell us what systems you run, or book a call. Salty Air builds the back office for trades, home services and local service businesses, and the marketing that feeds it.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,42 +38,42 @@ export default function ContactPage() {
         eyebrow={SLOGAN}
         headline="Tell us what you run"
         headlineAccent="today."
-        sub="Audit, a build, an embedded engagement, or just a question — the more you tell us about the systems you already run, the more useful the first conversation is."
-        primaryCta={{ label: "Book a call instead", href: CALENDAR_URL }}
+        sub="The audit, the back office, the marketing, or just a question — the more you tell us about what you already run, the more useful the first conversation is."
+        secondaryCta={{ label: "Book a call instead", href: CALENDAR_URL }}
       />
 
-      <Section>
-        <div className="grid lg:grid-cols-3 gap-14">
+      <Section innerClassName="max-w-4xl">
+        <div className="grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2">
             <ContactForm turnstileSiteKey={turnstileSiteKey()} />
           </div>
 
-          <aside className="flex flex-col gap-8">
-            <div className="rounded-2xl border border-primary/15 bg-white p-7">
-              <h2 className="font-heading font-bold text-xl text-ink">
+          <aside className="flex flex-col gap-6">
+            <div className="rounded-2xl border border-primary/15 bg-white p-6">
+              <h2 className="font-heading font-bold text-lg text-ink">
                 Rather just talk?
               </h2>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-body">
                 Grab a slot on the calendar. No prep needed — bring the list of
                 what you pay for and where work keeps falling between it.
               </p>
-              <div className="mt-6">
-                <Button href={CALENDAR_URL} variant="teal">
+              <div className="mt-5">
+                <Button href={CALENDAR_URL} variant="primary">
                   Book a call
                 </Button>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-primary text-white p-7">
-              <h2 className="font-heading font-bold text-xl">
+            <div className="rounded-2xl bg-primary text-white p-6">
+              <h2 className="font-heading font-bold text-lg">
                 Ready for the audit?
               </h2>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-white/85">
                 The {AUDIT_OFFER} maps every system in the business, finds where
-                your team retypes data, and ranks what to connect first.
+                your team retypes things, and ranks what to fix first.
               </p>
-              <div className="mt-6">
-                <Button href={AUDIT_CTA.href} variant="peach">
+              <div className="mt-5">
+                <Button href={AUDIT_CTA.href} variant="primary" onTeal>
                   {AUDIT_CTA.label}
                 </Button>
               </div>
@@ -83,7 +83,7 @@ export default function ContactPage() {
               <h2 className="label-caps font-sans text-body/60">Email</h2>
               <a
                 href={`mailto:${EMAIL}`}
-                className="mt-2 inline-block font-sans text-[15px] text-primary hover:text-burnt transition-colors"
+                className="mt-2 inline-block font-sans text-[15px] text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
               >
                 {EMAIL}
               </a>
