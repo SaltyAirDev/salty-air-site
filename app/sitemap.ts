@@ -1,5 +1,11 @@
 import type { MetadataRoute } from "next";
-import { AUDIT_PATH, SITE_URL } from "@/lib/site";
+import {
+  AUDIT_PATH,
+  BACK_OFFICE_PATH,
+  MARKETING_PATH,
+  MARKETING_WORKSTREAM_ENABLED,
+  SITE_URL,
+} from "@/lib/site";
 import { GC_PATH, tradeHref, trades } from "@/lib/trades";
 
 const BASE = SITE_URL;
@@ -12,8 +18,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The audit is the site's conversion target, so it ranks with the home
     // page rather than with the supporting offer pages.
     { url: `${BASE}${AUDIT_PATH}`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/integrations`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/embedded`, changeFrequency: "monthly", priority: 0.9 },
+    // Workstream one. /embedded folded into this URL and 308s to it, so it is
+    // deliberately absent here.
+    { url: `${BASE}${BACK_OFFICE_PATH}`, changeFrequency: "monthly", priority: 0.9 },
+    // Workstream two, listed only while it is public — a sitemap entry for a
+    // route that 404s is worse than no entry at all.
+    ...(MARKETING_WORKSTREAM_ENABLED
+      ? [
+          {
+            url: `${BASE}${MARKETING_PATH}`,
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     { url: `${BASE}/pricing`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}${GC_PATH}`, changeFrequency: "monthly", priority: 0.8 },
     ...trades.map((trade) => ({

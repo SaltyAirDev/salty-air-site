@@ -10,11 +10,13 @@ import {
   GA_MEASUREMENT_ID,
   IS_PRODUCTION,
   LINKEDIN_URL,
+  MARKETING_WORKSTREAM_ENABLED,
+  POSITIONING,
   SERVICE_TYPE,
   SITE_URL,
   SLOGAN,
 } from "@/lib/site";
-import { buildOffer, embeddedOffer } from "@/lib/offers";
+import { backOfficeOffer, marketingOffer, supportOffer } from "@/lib/offers";
 import { allSystems } from "@/lib/systems";
 
 // Montserrat site-wide, headings and body both. It is a variable font, so no
@@ -25,9 +27,9 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-const TITLE = "Systems Integration for Contractors & Trades | Salty Air";
+const TITLE = "AI Back Office & Marketing for Trades & Local Business | Salty Air";
 const DESCRIPTION =
-  "We connect the systems you already pay for — Housecall Pro, Jobber, ServiceTitan, Procore, QuickBooks. Integrations for trades, home services, and construction GCs. $499 audit.";
+  "Missed calls answered, follow-up sent, and the marketing that feeds it — built on the software you already pay for. For trades, home services, GCs and local service businesses. $499 audit.";
 
 export const metadata: Metadata = {
   // `%s` is filled by each page's own title; `/` uses the default.
@@ -43,17 +45,18 @@ export const metadata: Metadata = {
   publisher: "Salty Air",
   category: "technology",
   keywords: [
+    "ai back office for trades",
+    "missed call text back",
     "systems integration for contractors",
     "contractor software integration",
-    "embedded engineering team",
+    "marketing for trades",
+    "seo for home services",
     "Housecall Pro integration",
     "Jobber integration",
     "ServiceTitan integration",
     "QuickBooks integration for contractors",
     "Procore integration",
     "custom software for trades",
-    "AI back office for trades",
-    "construction software integration",
   ],
   // Preview and local builds must never compete with www in the index.
   robots: IS_PRODUCTION
@@ -90,16 +93,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   // The audit is the only priced offer on the site, so it is the only Offer
-  // here carrying a `price`. The build and the embedded partnership are quoted
-  // after the audit — see lib/offers.ts — so they appear with a description and
-  // no figure of any kind.
+  // here carrying a `price`. Both workstreams and the ongoing support are
+  // quoted after the audit — see lib/offers.ts — so they appear with a
+  // description and no figure of any kind. The marketing workstream only
+  // appears while it is public, for the same reason it is absent from the
+  // sitemap when the flag is off.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#organization`,
     name: "Salty Air",
-    description:
-      "An integrations shop for trades, home services, and construction. We get into a business, connect the systems it already pays for — field service, CRM, accounting, phones, email, and data — set up what was bought and never turned on, and build custom where nothing fits.",
+    description: POSITIONING,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-saltyair-teal-lg.png`,
     image: `${SITE_URL}/brand/logo-saltyair-teal-lg.png`,
@@ -110,12 +114,13 @@ export default function RootLayout({
     audience: {
       "@type": "BusinessAudience",
       audienceType:
-        "Trade and home service businesses — electricians, plumbers, HVAC, handymen, roofers, landscapers — and construction general contractors and specialty subcontractors",
+        "Trade and home service businesses — electricians, plumbers, HVAC, handymen, roofers, landscapers — construction general contractors and specialty subcontractors, and local service businesses such as restaurants",
     },
     knowsAbout: [
+      "AI back office",
       "Systems integration",
-      "Embedded engineering",
       "Custom software development",
+      "Local search and SEO",
       ...allSystems,
     ],
     hasOfferCatalog: {
@@ -136,20 +141,35 @@ export default function RootLayout({
           availability: "https://schema.org/InStock",
           itemOffered: {
             "@type": "Service",
-            name: buildOffer.name,
+            name: backOfficeOffer.name,
             description:
-              "Integration and build work scoped from the audit: the systems you already pay for connected, whatever is missing set up, and custom builds where nothing off the shelf fits.",
+              "The back office scoped from the audit: missed-call text-back and answering, intake into the field service or booking system, estimate follow-up, review requests, scheduling, and custom builds where nothing off the shelf fits.",
           },
         },
+        ...(MARKETING_WORKSTREAM_ENABLED
+          ? [
+              {
+                "@type": "Offer",
+                // No price: quoted after the audit.
+                availability: "https://schema.org/InStock",
+                itemOffered: {
+                  "@type": "Service",
+                  name: marketingOffer.name,
+                  description:
+                    "Done-for-you marketing and SEO: a site built to be found, local search basics kept current, and review requests wired into the back office. No rankings or traffic figures promised.",
+                },
+              },
+            ]
+          : []),
         {
           "@type": "Offer",
           // No price: quoted after the audit.
           availability: "https://schema.org/InStock",
           itemOffered: {
             "@type": "Service",
-            name: embeddedOffer.name,
+            name: supportOffer.name,
             description:
-              "An engineering team embedded in the business, owning the stack and shipping continuously on a monthly engagement.",
+              "Ongoing monthly support on everything built or connected: monitoring, fixes, changes as the business changes, and the vendor decisions off the owner's plate.",
           },
         },
       ],
