@@ -54,10 +54,13 @@ const nextConfig = {
       })),
       { source: "/trades", destination: "/", permanent: true },
 
-      // The engagement is "embedded" now, in plain language. Both of the old
-      // offer URLs carry inbound links, so both land on it.
-      { source: "/fractional-cto", destination: "/embedded", permanent: true },
-      { source: "/ai-back-office", destination: "/embedded", permanent: true },
+      // /embedded folded into /integrations: it was the same sale told twice,
+      // and the "keep it running" half of it is a section on that page now.
+      // The two older offer URLs that used to point at /embedded are
+      // repointed straight at /integrations rather than chained through it.
+      { source: "/embedded", destination: "/integrations", permanent: true },
+      { source: "/fractional-cto", destination: "/integrations", permanent: true },
+      { source: "/ai-back-office", destination: "/integrations", permanent: true },
 
       // Data services are no longer an offer. The route's inbound links go to
       // the integrations page, which is where that work now lives.

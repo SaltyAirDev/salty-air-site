@@ -1,14 +1,14 @@
 import { ogCard, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 
 export const alt =
-  "Salty Air — systems integration for trades, home services, and construction";
+  "Salty Air — AI back office and software integration for trades and home services";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function OpengraphImage() {
   return ogCard({
-    eyebrow: "Integrations",
-    line1: "We connect the systems",
-    line2: "you already pay for.",
+    eyebrow: "AI back office",
+    line1: "Calls answered.",
+    line2: "Follow-up sent.",
   });
 }
