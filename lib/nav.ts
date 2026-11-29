@@ -2,15 +2,25 @@
  * Main nav and footer structure.
  *
  * The main nav is **exactly three items**: Home, the audit, and a call. That
- * is the whole bar. Everything the old nav carried — integrations, embedded,
- * the industries dropdown, the case study, pricing, about, contact — is either
- * a section on the homepage or a footer link. The pages all still exist and
+ * is the whole bar. Everything the old nav carried — the workstream pages, the
+ * industries dropdown, the case study, pricing, about, contact — is either a
+ * section on the homepage or a footer link. The pages all still exist and
  * still rank; they just do not compete for attention in the header.
  *
  * `/audit` is the site's one conversion target and carries both the call and
  * checkout, so it is the one page in the bar.
  */
-import { AUDIT_NAME, AUDIT_PATH, AUDIT_PRICE, CALENDAR_URL, EMAIL, LINKEDIN_URL } from "./site";
+import {
+  AUDIT_NAME,
+  AUDIT_PATH,
+  AUDIT_PRICE,
+  BACK_OFFICE_PATH,
+  CALENDAR_URL,
+  EMAIL,
+  LINKEDIN_URL,
+  MARKETING_PATH,
+  MARKETING_WORKSTREAM_ENABLED,
+} from "./site";
 import { industryLinks } from "./trades";
 
 export type NavLink = {
@@ -18,7 +28,7 @@ export type NavLink = {
   href: string;
   /** Leaves the app: rendered as a plain anchor in a new tab. */
   external?: boolean;
-  /** Rendered as the peach pill on the right of the bar rather than a text link. */
+  /** Rendered as the bar's one button rather than a text link. */
   cta?: boolean;
 };
 
@@ -36,10 +46,14 @@ export const navLinks: NavLink[] = [
 export const footerColumns: Array<{ title: string; links: Array<{ label: string; href: string }> }> = [
   {
     title: "What we do",
+    // The marketing entry is flagged off with the page itself, so the footer
+    // never links at a 404. See MARKETING_WORKSTREAM_ENABLED in lib/site.ts.
     links: [
       { label: `${AUDIT_PRICE} ${AUDIT_NAME}`, href: AUDIT_PATH },
-      { label: "Integrations", href: "/integrations" },
-      { label: "Embedded engineering", href: "/embedded" },
+      { label: "AI back office", href: BACK_OFFICE_PATH },
+      ...(MARKETING_WORKSTREAM_ENABLED
+        ? [{ label: "Marketing & SEO", href: MARKETING_PATH }]
+        : []),
       { label: "Pricing", href: "/pricing" },
       { label: "Case Study", href: "/case-studies/salty-home-services" },
     ],
