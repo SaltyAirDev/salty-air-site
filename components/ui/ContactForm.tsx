@@ -2,18 +2,29 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Turnstile } from "@/components/ui/Turnstile";
-import { AUDIT_NAME, AUDIT_PRICE, EMAIL } from "@/lib/site";
+import {
+  AUDIT_NAME,
+  AUDIT_PRICE,
+  EMAIL,
+  MARKETING_WORKSTREAM_ENABLED,
+} from "@/lib/site";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-/** Interests an owner would actually pick. The audit is the only priced one. */
+/**
+ * Interests an owner would actually pick, named after the two workstreams.
+ * The audit is the only priced one.
+ *
+ * The API stores this as free text capped at 120 characters (see MAX_LENGTH in
+ * app/api/contact/route.ts), so changing the list is safe — there is no
+ * server-side allowlist to keep in step. The marketing option follows the
+ * workstream flag, so nobody can ask for something we are not showing.
+ */
 export const CONTACT_INTERESTS = [
   `${AUDIT_NAME} (${AUDIT_PRICE})`,
-  "Connecting the systems we already run",
-  "Setting up something we're missing",
-  "A custom build",
-  "Embedded engineering engagement",
-  "Missed-call text-back / AI answering",
+  "AI back office (phones, follow-up, connecting systems)",
+  ...(MARKETING_WORKSTREAM_ENABLED ? ["Marketing & SEO"] : []),
+  "Ongoing support",
   "Something else",
 ];
 
@@ -98,16 +109,16 @@ export function ContactForm({ turnstileSiteKey }: Props) {
   }
 
   const inputClass =
-    "w-full bg-white border border-primary/15 rounded-xl px-4 py-3 font-sans text-[15px] text-ink placeholder:text-body/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors";
-  const labelClass = "label-caps block font-sans text-body/70 mb-2";
+    "w-full bg-white border border-primary/20 rounded-xl px-4 py-3 font-sans text-[15px] text-ink placeholder:text-body/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors";
+  const labelClass = "label-caps block font-sans text-body mb-2";
 
   const awaitingCheck = Boolean(turnstileSiteKey) && !token;
 
   if (status === "success") {
     return (
-      <div className="rounded-3xl border border-primary/15 bg-seafoam/25 px-8 py-14 text-center">
+      <div className="rounded-2xl border border-primary/15 bg-seafoam/25 px-8 py-14 text-center">
         <h2 className="font-heading text-2xl font-bold text-ink">
-          We&rsquo;ll be in touch.
+          We’ll be in touch.
         </h2>
         <p className="mt-3 font-sans text-base text-body">
           Expect a reply within one business day at {form.email}.
@@ -182,7 +193,7 @@ export function ContactForm({ turnstileSiteKey }: Props) {
 
       <div className="md:col-span-2">
         <label htmlFor="cf-interest" className={labelClass}>
-          I&rsquo;m interested in *
+          I’m interested in *
         </label>
         <select
           id="cf-interest"
@@ -247,20 +258,23 @@ export function ContactForm({ turnstileSiteKey }: Props) {
             className="max-w-sm"
           />
           {checkUnavailable && (
-            <p className="mt-3 font-sans text-sm text-burnt">
-              The check couldn&rsquo;t load — an ad blocker or network filter
+            <p className="mt-3 rounded-lg border-l-2 border-burnt bg-burnt/10 px-3 py-2 font-sans text-sm text-ink">
+              The check couldn’t load — an ad blocker or network filter
               is the usual cause. Email us at{" "}
               <a href={`mailto:${EMAIL}`} className="underline">
                 {EMAIL}
               </a>{" "}
-              and we&rsquo;ll pick it up there.
+              and we’ll pick it up there.
             </p>
           )}
         </div>
       )}
 
       {status === "error" && (
-        <p role="alert" className="md:col-span-2 font-sans text-sm text-burnt">
+        <p
+          role="alert"
+          className="md:col-span-2 rounded-lg border-l-2 border-burnt bg-burnt/10 px-3 py-2 font-sans text-sm text-ink"
+        >
           {errorMsg}
         </p>
       )}
@@ -269,12 +283,12 @@ export function ContactForm({ turnstileSiteKey }: Props) {
         <button
           type="submit"
           disabled={status === "sending" || awaitingCheck}
-          className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-primary text-white font-sans font-semibold text-[15px] transition-all duration-300 hover:bg-teal-deep hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+          className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-primary text-white font-sans font-semibold text-[15px] transition-colors duration-200 hover:bg-teal-deep disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {status === "sending" ? "Sending…" : "Send inquiry"}
         </button>
         {awaitingCheck && !checkUnavailable && (
-          <p className="mt-3 font-sans text-sm text-body/70">
+          <p className="mt-3 font-sans text-sm text-body">
             Finish the quick check above and the button turns on.
           </p>
         )}

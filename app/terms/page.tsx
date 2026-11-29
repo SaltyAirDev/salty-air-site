@@ -34,7 +34,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         By using <span className="whitespace-nowrap">www.saltyair.co</span> you
-        agree to these terms. If you don&rsquo;t, please don&rsquo;t use the
+        agree to these terms. If you don’t, please don’t use the
         site. Salty Air operates the site and the services described on it.
       </p>
     ),
@@ -46,12 +46,12 @@ const sections: LegalSection[] = [
         <p>
           The pages here describe services we offer. They are not an offer to
           contract on fixed terms, and nothing on the site creates a
-          relationship between us until we&rsquo;ve both agreed to a specific
+          relationship between us until we’ve both agreed to a specific
           piece of work in writing.
         </p>
         <p>
           We try to keep everything accurate and current. Where we describe what
-          a system does, we&rsquo;re describing what we build — not guaranteeing
+          a system does, we’re describing what we build — not guaranteeing
           a particular business result.
         </p>
       </>
@@ -68,8 +68,8 @@ const sections: LegalSection[] = [
         </p>
         <p>
           The report is yours to keep and act on, whether or not you engage us
-          afterwards. If we can&rsquo;t schedule the walkthrough or we conclude
-          there&rsquo;s nothing useful to tell you, we&rsquo;ll refund the fee.
+          afterwards. If we can’t schedule the walkthrough or we conclude
+          there’s nothing useful to tell you, we’ll refund the fee.
         </p>
       </>
     ),
@@ -83,13 +83,13 @@ const sections: LegalSection[] = [
           is monthly. Either way the scope and the fee are agreed in writing
           before work starts, and both are quoted after the audit. No price for
           either is published on this site — what they cost depends on your
-          business, and we&rsquo;d rather quote honestly than publish a figure
-          we&rsquo;d have to renegotiate.
+          business, and we’d rather quote honestly than publish a figure
+          we’d have to renegotiate.
         </p>
         <p>
           Either of us can end an engagement with reasonable notice as set out
           in it. Work already delivered is payable; work not yet done
-          isn&rsquo;t.
+          isn’t.
         </p>
       </>
     ),
@@ -98,7 +98,7 @@ const sections: LegalSection[] = [
     heading: "Your responsibilities",
     body: (
       <p>
-        You&rsquo;re responsible for the accounts, phone numbers, and systems we
+        You’re responsible for the accounts, phone numbers, and systems we
         connect to, for the accuracy of what you tell us about your business,
         and for how you communicate with your own customers. If a system we
         build sends messages on your behalf, you remain the sender for the
@@ -113,8 +113,8 @@ const sections: LegalSection[] = [
         What we build sits on top of services such as Quo, Housecall Pro,
         Jobber, ServiceTitan, Procore, QuickBooks, Google, and Stripe. Those
         services have their own terms,
-        their own pricing, and their own uptime. We&rsquo;re not responsible for
-        their availability or for changes they make, though we&rsquo;ll work
+        their own pricing, and their own uptime. We’re not responsible for
+        their availability or for changes they make, though we’ll work
         with you when something on their side changes.
       </p>
     ),
@@ -145,8 +145,8 @@ const sections: LegalSection[] = [
     heading: "No guaranteed outcome",
     body: (
       <p>
-        We don&rsquo;t publish performance figures on this site, and we
-        don&rsquo;t promise a specific number of booked jobs, leads, or
+        We don’t publish performance figures on this site, and we
+        don’t promise a specific number of booked jobs, leads, or
         rankings. What we commit to is building and running the systems
         described in your engagement.
       </p>
@@ -158,7 +158,7 @@ const sections: LegalSection[] = [
       <p>
         To the extent the law allows, our total liability for any claim relating
         to the site or our services is limited to the fees you paid us for the
-        work the claim relates to. We&rsquo;re not liable for indirect or
+        work the claim relates to. We’re not liable for indirect or
         consequential losses, including lost profits or lost business.
       </p>
     ),

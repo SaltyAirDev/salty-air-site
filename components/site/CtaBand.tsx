@@ -1,41 +1,54 @@
-import { Grain } from "@/components/brand/Grain";
 import { Button } from "@/components/ui/Button";
-import { AUDIT_CTA, AUDIT_OFFER, CALL_CTA } from "@/lib/site";
+import { AUDIT_CTA, AUDIT_OFFER, SLOGAN, TALK_FIRST_CTA } from "@/lib/site";
 
 /**
- * Closing band on every page. Pushes the brand line one more time, with
- * `Automate.` in peach the way the deck sets accent words — this is one of the
- * two places the slogan belongs (the other is the footer), and it is
- * deliberately not any page's hero.
+ * The closing band, and the only teal surface a page is allowed. No grain, no
+ * vignette, no second band above it.
+ *
+ * `heading` defaults to the slogan — one of the two places it belongs, the
+ * other being the footer. The homepage passes `TAGLINE` instead, which is the
+ * one place the tagline renders on the whole site.
  */
 export function CtaBand({
+  heading,
   sub = `Start with the ${AUDIT_OFFER}, or book a call and we'll talk through what is actually in your stack.`,
   primaryCta = AUDIT_CTA,
-  secondaryCta = CALL_CTA,
+  secondaryCta = TALK_FIRST_CTA,
 }: {
+  heading?: string;
   sub?: string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
 }) {
   return (
-    <section className="teal-band relative overflow-hidden text-white">
-      <Grain />
-      <div className="relative max-w-4xl mx-auto px-6 md:px-10 py-24 md:py-28 text-center">
-        <h2 className="font-heading font-bold tracking-tight text-4xl md:text-5xl leading-[1.08]">
-          Work Less. Live More. <span className="text-accent">Automate.</span>
+    <section className="bg-primary text-white">
+      <div className="max-w-3xl mx-auto px-6 md:px-8 py-20 md:py-24 text-center">
+        <h2 className="font-heading font-bold tracking-tight text-[1.75rem] md:text-4xl leading-[1.15]">
+          {heading ?? <SloganHeading />}
         </h2>
-        <p className="mt-6 font-sans text-lg leading-relaxed text-white/80 max-w-2xl mx-auto">
+        <p className="mt-5 font-sans text-[17px] leading-relaxed text-white/80 max-w-xl mx-auto">
           {sub}
         </p>
-        <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-          <Button href={primaryCta.href} variant="peach">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+          <Button href={primaryCta.href} variant="primary" onTeal>
             {primaryCta.label}
           </Button>
-          <Button href={secondaryCta.href} variant="outline">
-            {secondaryCta.label}
+          <Button href={secondaryCta.href} variant="quiet" onTeal>
+            {secondaryCta.label} →
           </Button>
         </div>
       </div>
     </section>
+  );
+}
+
+/** The slogan with its last word in peach, as the brand sets it. */
+function SloganHeading() {
+  const words = SLOGAN.split(" ");
+  const last = words.pop();
+  return (
+    <>
+      {words.join(" ")} <span className="text-accent">{last}</span>
+    </>
   );
 }

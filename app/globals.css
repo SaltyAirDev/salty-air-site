@@ -26,14 +26,18 @@
      app/layout.tsx as --font-montserrat. */
   --font-heading: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
   --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-
-  --radius-organic: 1.5rem;
 }
 
 html,
 body {
   background: var(--color-background);
   color: var(--color-ink);
+}
+
+/* The nav is fixed at 4rem, so an in-page #anchor has to stop short of it or
+   the heading lands underneath the bar. */
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* Small-caps label used for footer columns and section eyebrows
@@ -43,26 +47,6 @@ body {
   letter-spacing: 0.22em;
   font-size: 0.6875rem;
   font-weight: 600;
-}
-
-/* Film grain laid over the deep-teal bands. Rendered by <Grain />, which owns
-   the <feTurbulence> definition; this only positions and blends it. */
-.grain-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
-}
-
-/* Warm vignette that keeps the flat teal from reading as a solid colour block. */
-.teal-band {
-  background-color: var(--color-teal);
-  background-image:
-    radial-gradient(ellipse 70% 60% at 15% 0%, rgba(192, 218, 208, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 55% at 95% 10%, rgba(245, 197, 147, 0.14), transparent 62%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -20,18 +20,18 @@ export function TeamPhoto() {
   if (!SHOW_TEAM_PHOTO) return null;
 
   return (
-    <Section tone="sand" innerClassName="max-w-5xl mx-auto">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <Section tone="sand" innerClassName="max-w-4xl">
+      <div className="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <Eyebrow>The team</Eyebrow>
           <Heading>The people doing the work.</Heading>
-          <p className="mt-6 font-sans text-lg leading-relaxed text-body">
+          <p className="mt-6 font-sans text-[17px] leading-relaxed text-body">
             The same team that built and runs our own home services back
             office. No account manager in between.
           </p>
         </div>
 
-        <div className="relative aspect-4/3 rounded-3xl overflow-hidden bg-sand">
+        <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-sand">
           <Image
             src={TEAM_PHOTO_SRC}
             alt={TEAM_PHOTO_ALT}
