@@ -38,8 +38,8 @@ export default function OtherWorkPage() {
         <Heading>Two things we still take on.</Heading>
         <Lede>
           Neither is advertised and neither is in the main navigation. If one of
-          them describes you, write in and we&rsquo;ll tell you honestly whether
-          it&rsquo;s a fit.
+          them describes you, write in and we’ll tell you honestly whether
+          it’s a fit.
         </Lede>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -63,14 +63,14 @@ export default function OtherWorkPage() {
               Enterprise teams occasionally bring our team in to build
               alongside their own engineers on a defined piece of work — the
               same get-in-the-business approach, in a much bigger building.
-              Scoped per engagement, and only when there&rsquo;s capacity.
+              Scoped per engagement, and only when there’s capacity.
             </p>
           </div>
         </div>
 
         <p className="mt-10 font-sans text-[15px] leading-relaxed text-body/80">
           Everything else on this site — the pricing, the case study, the trade
-          and construction pages — describes that work. If you&rsquo;re here for
+          and construction pages — describes that work. If you’re here for
           one of the two above, email{" "}
           <a
             href={`mailto:${EMAIL}`}

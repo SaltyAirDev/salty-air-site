@@ -34,7 +34,7 @@ export function CtaBand({
             {primaryCta.label}
           </Button>
           <Button href={secondaryCta.href} variant="quiet" onTeal>
-            {secondaryCta.label} &rarr;
+            {secondaryCta.label} →
           </Button>
         </div>
       </div>

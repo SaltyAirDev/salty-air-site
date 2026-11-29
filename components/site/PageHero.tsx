@@ -51,8 +51,11 @@ export function PageHero({
 
         <h1
           className={cn(
-            "mt-5 font-heading font-bold tracking-tight text-ink text-[2.1rem] leading-[1.1] md:text-[3.25rem] md:leading-[1.06]",
-            centered ? "max-w-2xl mx-auto" : "max-w-2xl",
+            // text-balance so a long headline does not leave an orphan
+            // word on its own line — the accent phrase carries a peach rule,
+            // and a rule under one stray word reads as a mistake.
+            "mt-5 font-heading font-bold tracking-tight text-balance text-ink text-[2.1rem] leading-[1.1] md:text-[3.25rem] md:leading-[1.06]",
+            centered && "mx-auto",
           )}
         >
           {headline}
@@ -92,7 +95,7 @@ export function PageHero({
             )}
             {secondaryCta && (
               <Button href={secondaryCta.href} variant="quiet">
-                {secondaryCta.label} &rarr;
+                {secondaryCta.label} →
               </Button>
             )}
           </div>

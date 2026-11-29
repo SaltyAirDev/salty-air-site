@@ -152,7 +152,7 @@ export default function MarketingPage() {
         {!IS_PRODUCTION && (
           <div className="bg-accent">
             <p className="max-w-3xl mx-auto px-6 md:px-8 pt-20 pb-4 font-sans text-sm font-semibold text-teal-deep">
-              Preview note: this page is pending Romas&rsquo;s decision.
+              Preview note: this page is pending Romas’s decision.
             </p>
           </div>
         )}
@@ -189,12 +189,12 @@ export default function MarketingPage() {
                 Reviews never asked for.
               </strong>{" "}
               Years of happy customers and a profile that looks like a shop
-              nobody uses, because asking was always somebody&rsquo;s job and
-              never anybody&rsquo;s.
+              nobody uses, because asking was always somebody’s job and
+              never anybody’s.
             </li>
             <li className="py-5">
               <strong className="font-semibold text-ink">
-                Ads that don&rsquo;t talk to the office.
+                Ads that don’t talk to the office.
               </strong>{" "}
               Money going out, leads landing in a form somewhere, and nobody
               able to say which ones became work.
@@ -231,7 +231,7 @@ export default function MarketingPage() {
             What you will not find here: a ranking promise, a traffic figure, or
             a number we have not measured.{" "}
             <Button href={BACK_OFFICE_PATH} variant="quiet">
-              The other workstream &rarr;
+              The other workstream →
             </Button>
           </p>
         </Section>
@@ -249,13 +249,13 @@ export default function MarketingPage() {
 
           <p className="mt-8">
             <Button href={SHS_URL} variant="quiet">
-              Visit saltyhomeservices.co &rarr;
+              Visit saltyhomeservices.co →
             </Button>
           </p>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <PlaceholderCard>
-              Second site and search story, coming when it&rsquo;s real.
+              Second site and search story, coming when it’s real.
             </PlaceholderCard>
             <PlaceholderCard>
               A measured result, published once we have measured one.
@@ -280,7 +280,7 @@ export default function MarketingPage() {
               {AUDIT_CTA.label}
             </Button>
             <Button href={TALK_FIRST_CTA.href} variant="quiet">
-              {TALK_FIRST_CTA.label} &rarr;
+              {TALK_FIRST_CTA.label} →
             </Button>
           </div>
         </Section>

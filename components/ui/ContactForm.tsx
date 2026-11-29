@@ -118,7 +118,7 @@ export function ContactForm({ turnstileSiteKey }: Props) {
     return (
       <div className="rounded-2xl border border-primary/15 bg-seafoam/25 px-8 py-14 text-center">
         <h2 className="font-heading text-2xl font-bold text-ink">
-          We&rsquo;ll be in touch.
+          We’ll be in touch.
         </h2>
         <p className="mt-3 font-sans text-base text-body">
           Expect a reply within one business day at {form.email}.
@@ -193,7 +193,7 @@ export function ContactForm({ turnstileSiteKey }: Props) {
 
       <div className="md:col-span-2">
         <label htmlFor="cf-interest" className={labelClass}>
-          I&rsquo;m interested in *
+          I’m interested in *
         </label>
         <select
           id="cf-interest"
@@ -259,12 +259,12 @@ export function ContactForm({ turnstileSiteKey }: Props) {
           />
           {checkUnavailable && (
             <p className="mt-3 font-sans text-sm text-burnt">
-              The check couldn&rsquo;t load — an ad blocker or network filter
+              The check couldn’t load — an ad blocker or network filter
               is the usual cause. Email us at{" "}
               <a href={`mailto:${EMAIL}`} className="underline">
                 {EMAIL}
               </a>{" "}
-              and we&rsquo;ll pick it up there.
+              and we’ll pick it up there.
             </p>
           )}
         </div>

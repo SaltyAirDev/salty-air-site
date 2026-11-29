@@ -34,8 +34,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Salty Air (&ldquo;Salty Air&rdquo;, &ldquo;we&rdquo;,
-          &ldquo;us&rdquo;) connects, sets up, and builds the systems that
+          Salty Air (“Salty Air”, “we”,
+          “us”) connects, sets up, and builds the systems that
           trade, home services, and construction businesses run on. This policy
           covers{" "}
           <span className="whitespace-nowrap">www.saltyair.co</span> and the
@@ -54,7 +54,7 @@ const sections: LegalSection[] = [
         <p>
           <strong>What you send us.</strong> When you submit the contact form we
           collect your name, email address, and — if you choose to provide them
-          — your company name, phone number, what you&rsquo;re interested in,
+          — your company name, phone number, what you’re interested in,
           and whatever you write in the message field.
         </p>
         <p>
@@ -66,7 +66,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           <strong>Booking and payment.</strong> If you book a call we use Google
-          Calendar&rsquo;s appointment scheduling, and if you buy the Integration
+          Calendar’s appointment scheduling, and if you buy the Integration
           Audit the payment is handled by Stripe. Those services collect
           information directly under their own privacy policies — we never see
           or store your card details.
@@ -79,9 +79,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          To reply to your enquiry, to deliver work you&rsquo;ve engaged us for,
+          To reply to your enquiry, to deliver work you’ve engaged us for,
           and to keep a record of our correspondence. If you ask about the
-          audit, a build, or an embedded engagement, we&rsquo;ll follow up
+          audit, a build, or an embedded engagement, we’ll follow up
           about it.
         </p>
         <p>
@@ -102,7 +102,7 @@ const sections: LegalSection[] = [
           terms.
         </p>
         <p>
-          We&rsquo;ll also disclose information if the law requires it. Nothing
+          We’ll also disclose information if the law requires it. Nothing
           else.
         </p>
       </>
@@ -115,8 +115,8 @@ const sections: LegalSection[] = [
         Work we do for clients often involves their customer records — call
         logs, job details, contact information. That data belongs to the client,
         lives in accounts the client owns, and is used only to operate the
-        systems we were engaged to build. We don&rsquo;t reuse one
-        client&rsquo;s data for another, and we don&rsquo;t sell it.
+        systems we were engaged to build. We don’t reuse one
+        client’s data for another, and we don’t sell it.
       </p>
     ),
   },
@@ -124,10 +124,10 @@ const sections: LegalSection[] = [
     heading: "How long we keep it",
     body: (
       <p>
-        Enquiry emails are kept as long as they&rsquo;re commercially useful —
+        Enquiry emails are kept as long as they’re commercially useful —
         typically a few years — and then deleted. Analytics data is retained on
-        Google&rsquo;s default schedule. If you want your enquiry deleted
-        sooner, email <MailLink /> and we&rsquo;ll do it.
+        Google’s default schedule. If you want your enquiry deleted
+        sooner, email <MailLink /> and we’ll do it.
       </p>
     ),
   },
@@ -137,11 +137,11 @@ const sections: LegalSection[] = [
       <>
         <p>
           You can ask us what we hold about you, ask us to correct it, or ask us
-          to delete it. Email <MailLink /> and we&rsquo;ll handle it.
+          to delete it. Email <MailLink /> and we’ll handle it.
         </p>
         <p>
           Most browsers let you block or clear cookies, and Google publishes an
-          opt-out for Analytics. Blocking them won&rsquo;t break the site.
+          opt-out for Analytics. Blocking them won’t break the site.
         </p>
       </>
     ),
@@ -150,8 +150,8 @@ const sections: LegalSection[] = [
     heading: "Children",
     body: (
       <p>
-        This site is for business owners. It isn&rsquo;t directed at anyone
-        under 13 and we don&rsquo;t knowingly collect their information.
+        This site is for business owners. It isn’t directed at anyone
+        under 13 and we don’t knowingly collect their information.
       </p>
     ),
   },
@@ -159,7 +159,7 @@ const sections: LegalSection[] = [
     heading: "Changes",
     body: (
       <p>
-        If this policy changes we&rsquo;ll update the date at the top of the
+        If this policy changes we’ll update the date at the top of the
         page. Material changes will be obvious rather than buried.
       </p>
     ),

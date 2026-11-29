@@ -96,9 +96,9 @@ export default function CaseStudyPage() {
         </Lede>
         <p className="mt-5 font-sans text-[17px] leading-relaxed text-body">
           We connected what it already paid for, set up what was missing, and
-          now run the result. What&rsquo;s listed below is what was built and is
+          now run the result. What’s listed below is what was built and is
           live. There are no performance figures on this page, because
-          publishing numbers we haven&rsquo;t measured would make the rest of it
+          publishing numbers we haven’t measured would make the rest of it
           worth less.
         </p>
       </Section>
@@ -148,10 +148,10 @@ export default function CaseStudyPage() {
       {/* Why it matters */}
       <Section tone="sand">
         <Eyebrow>Why it matters to you</Eyebrow>
-        <Heading>You&rsquo;re not the pilot customer.</Heading>
+        <Heading>You’re not the pilot customer.</Heading>
         <Lede>
           This is the same stack, built by the same team, in a business that
-          dispatches every day. We didn&rsquo;t hand it over and leave — we
+          dispatches every day. We didn’t hand it over and leave — we
           still run it, which is exactly what the ongoing support is.
         </Lede>
 
@@ -165,15 +165,15 @@ export default function CaseStudyPage() {
             </Button>
           )}
           <Button href={`${BACK_OFFICE_PATH}#keep-it-running`} variant="quiet">
-            How it stays alive &rarr;
+            How it stays alive →
           </Button>
         </div>
 
         <div className="mt-12">
           <PlaceholderCard>
-            More work, when it&rsquo;s real. This is the only engagement we can
+            More work, when it’s real. This is the only engagement we can
             point at today, and we would rather leave the slot empty than fill
-            it with somebody else&rsquo;s logo.
+            it with somebody else’s logo.
           </PlaceholderCard>
         </div>
       </Section>

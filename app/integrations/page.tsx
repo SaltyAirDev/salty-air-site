@@ -351,7 +351,7 @@ export default function BackOfficePage() {
             every system, every handoff, and a ranked list of what to fix first.
             This work is {QUOTED_AFTER_AUDIT.toLowerCase()}, because a number
             before it would be a guess. No packages, no tiers, and no
-            &ldquo;starting at&rdquo; hiding further down the page.
+            “starting at” hiding further down the page.
           </Lede>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -373,7 +373,7 @@ export default function BackOfficePage() {
             back office — missed-call text-back and AI answering on Quo, web
             leads into Housecall Pro, estimate follow-up, review requests, and
             the scheduling. The case study lists what was built and nothing we
-            haven&rsquo;t measured.
+            haven’t measured.
           </Lede>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -382,14 +382,14 @@ export default function BackOfficePage() {
             </Button>
             {MARKETING_WORKSTREAM_ENABLED && (
               <Button href={MARKETING_PATH} variant="quiet">
-                The other workstream &rarr;
+                The other workstream →
               </Button>
             )}
           </div>
 
           <div className="mt-10">
             <PlaceholderCard>
-              Second back office story, coming when it&rsquo;s real.
+              Second back office story, coming when it’s real.
             </PlaceholderCard>
           </div>
         </Section>

@@ -177,16 +177,16 @@ export default function Home() {
 
           <p className="mt-8">
             <Button href="/case-studies/salty-home-services" variant="quiet">
-              Read the case study &rarr;
+              Read the case study →
             </Button>
           </p>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <PlaceholderCard>
-              Second client story, coming when it&rsquo;s real.
+              Second client story, coming when it’s real.
             </PlaceholderCard>
             <PlaceholderCard>
-              Third client story, coming when it&rsquo;s real.
+              Third client story, coming when it’s real.
             </PlaceholderCard>
           </div>
         </Section>
@@ -245,16 +245,16 @@ export default function Home() {
 
           <p className="mt-7 font-sans text-[15px] leading-relaxed text-body">
             Sign for the work within {AUDIT_CREDIT_DAYS} days of the findings
-            landing and the {AUDIT_PRICE} comes off it. Don&rsquo;t, and the
+            landing and the {AUDIT_PRICE} comes off it. Don’t, and the
             findings are yours either way.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button href={AUDIT_PATH} variant="primary">
-              What&rsquo;s in the audit
+              What’s in the audit
             </Button>
             <Button href={TALK_FIRST_CTA.href} variant="quiet">
-              {TALK_FIRST_CTA.label} &rarr;
+              {TALK_FIRST_CTA.label} →
             </Button>
           </div>
         </Section>
@@ -265,7 +265,7 @@ export default function Home() {
           <Heading>Who this is for.</Heading>
           <Lede>
             Trade shops, home services, and general contractors — big enough
-            that the software has become somebody&rsquo;s second job, not big
+            that the software has become somebody’s second job, not big
             enough to have hired for it.
           </Lede>
           <p className="mt-5 font-sans text-[17px] leading-relaxed text-body">
@@ -298,7 +298,7 @@ export default function Home() {
 
           <div className="mt-12 rounded-2xl border border-primary/15 bg-white p-7">
             <h3 className="font-heading font-bold text-lg text-ink">
-              And who it isn&rsquo;t for
+              And who it isn’t for
             </h3>
             <ul className="mt-4 flex flex-col gap-2.5 font-sans text-[15px] leading-relaxed text-body">
               <li>

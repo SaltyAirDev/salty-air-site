@@ -47,7 +47,7 @@ export function Workstreams() {
               href={stream.href}
               className="font-sans font-semibold text-[15px] text-primary underline decoration-primary/30 decoration-1 underline-offset-4 transition-colors hover:decoration-primary"
             >
-              {stream.linkLabel} &rarr;
+              {stream.linkLabel} →
             </Link>
           </p>
         </div>

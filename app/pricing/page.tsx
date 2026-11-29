@@ -131,7 +131,7 @@ export default function PricingPage() {
                 )}
                 <p className="mt-6">
                   <Button href={offer.cta.href} variant="quiet">
-                    {offer.cta.label} &rarr;
+                    {offer.cta.label} →
                   </Button>
                 </p>
               </li>
@@ -140,9 +140,9 @@ export default function PricingPage() {
 
           <p className="mt-8 font-sans text-[15px] leading-relaxed text-body/80">
             That is the entire price list: {AUDIT_PRICE} for the audit, and
-            &ldquo;{QUOTED_AFTER_AUDIT.toLowerCase()}&rdquo; for everything
+            “{QUOTED_AFTER_AUDIT.toLowerCase()}” for everything
             else. There is no setup fee, no tiered monthly table, and no
-            &ldquo;starting at&rdquo; figure hiding further down the page.
+            “starting at” figure hiding further down the page.
           </p>
         </Section>
 

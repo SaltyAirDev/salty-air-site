@@ -170,7 +170,7 @@ export function TradePageView({ trade }: { trade: Trade }) {
           </p>
           <p className="mt-6">
             <Button href={`${BACK_OFFICE_PATH}#keep-it-running`} variant="quiet">
-              See the first 30, 60, and 90 days &rarr;
+              See the first 30, 60, and 90 days →
             </Button>
           </p>
         </Section>

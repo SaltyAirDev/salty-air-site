@@ -90,7 +90,7 @@ export default function AboutPage() {
 
       {/* The shop we run */}
       <Section tone="sand">
-        <Eyebrow>Who you&rsquo;d be working with</Eyebrow>
+        <Eyebrow>Who you’d be working with</Eyebrow>
         <Heading>{STORY_HEADING}</Heading>
         <div className="mt-6 flex flex-col gap-5 font-sans text-[17px] md:text-lg leading-relaxed text-body">
           {STORY_BODY.map((paragraph) => (
@@ -99,7 +99,7 @@ export default function AboutPage() {
         </div>
         <p className="mt-8">
           <Button href={SHS_URL} variant="quiet">
-            Visit {SHS_NAME} &rarr;
+            Visit {SHS_NAME} →
           </Button>
         </p>
       </Section>
@@ -117,8 +117,8 @@ export default function AboutPage() {
         <p className="mt-5 font-sans text-[17px] leading-relaxed text-body">
           Restaurants and other local service businesses too: if the phone and
           the follow-up run the business, the leaks are the same ones. The
-          common thread is that the software has become somebody&rsquo;s second
-          job, usually the owner&rsquo;s. A small amount of inbound work outside
+          common thread is that the software has become somebody’s second
+          job, usually the owner’s. A small amount of inbound work outside
           those audiences is handled case by case on the Other Work page.
         </p>
       </Section>
@@ -180,7 +180,7 @@ export default function AboutPage() {
             </Button>
           )}
           <Button href="/case-studies/salty-home-services" variant="quiet">
-            See the case study &rarr;
+            See the case study →
           </Button>
         </div>
       </Section>
@@ -215,15 +215,15 @@ export default function AboutPage() {
         <Eyebrow>Why it reads this way</Eyebrow>
         <Heading>No translation layer.</Heading>
         <Lede>
-          You won&rsquo;t spend the first call explaining what a service area
+          You won’t spend the first call explaining what a service area
           is, why a panel upgrade quote is worth chasing, or what happens to a
           change order that nobody priced. Our team works in these businesses,
           not around them.
         </Lede>
         <p className="mt-5 font-sans text-[17px] leading-relaxed text-body">
-          And you won&rsquo;t get a deck full of numbers borrowed from somebody
-          else&rsquo;s industry. If a figure isn&rsquo;t measured, it
-          isn&rsquo;t published here.
+          And you won’t get a deck full of numbers borrowed from somebody
+          else’s industry. If a figure isn’t measured, it
+          isn’t published here.
         </p>
       </Section>
 
