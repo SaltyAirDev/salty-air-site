@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { Grain } from "@/components/brand/Grain";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
@@ -7,18 +5,15 @@ import type { ReactNode } from "react";
 type Cta = { label: string; href: string };
 
 /**
- * The deep-teal grain hero used at the top of every page.
+ * The top of every page: type on the light ground, and nothing else.
  *
- * `eyebrow` carries the brand line on page after page; `headline` +
- * `headlineAccent` render as white type with the last phrase in peach, the way
- * the deck sets accent words.
+ * The old full-bleed teal grain hero and its split photograph are gone — the
+ * deck chrome made every page open on the same slab, which read as decoration
+ * rather than as an argument. So: eyebrow, H1 with its last phrase in the
+ * accent, one plain line under it, and at most one button plus one quiet link.
  *
- * With `image`, the photograph takes the right half on desktop and sits under
- * the copy on mobile — the homepage layout from the mockup.
- *
- * `aside` fills that same right half with a card instead of a photograph, for
- * pages that have something to show rather than something to illustrate. It
- * drops below the copy on mobile. Pass one or the other, not both.
+ * `secondaryCta` renders as a quiet text link, not a second button, so the
+ * primary action never has to compete.
  */
 export function PageHero({
   eyebrow,
@@ -27,11 +22,8 @@ export function PageHero({
   sub,
   primaryCta,
   secondaryCta,
-  image,
-  imageAlt,
-  priority = false,
   footnote,
-  aside,
+  align = "left",
   children,
 }: {
   eyebrow: string;
@@ -40,87 +32,79 @@ export function PageHero({
   sub: string;
   primaryCta?: Cta;
   secondaryCta?: Cta;
-  image?: string;
-  imageAlt?: string;
-  priority?: boolean;
   footnote?: string;
-  aside?: ReactNode;
+  /** Centred for the homepage; left-aligned everywhere else. */
+  align?: "left" | "center";
   children?: ReactNode;
 }) {
-  return (
-    <section className="teal-band relative overflow-hidden text-white">
-      <Grain />
+  const centered = align === "center";
 
-      <div className="relative grid lg:grid-cols-2 items-stretch">
-        <div
+  return (
+    <section className="bg-background">
+      <div
+        className={cn(
+          "max-w-3xl mx-auto px-6 md:px-8 pt-32 pb-16 md:pt-40 md:pb-20",
+          centered && "text-center",
+        )}
+      >
+        <span className="label-caps block font-sans text-primary/70">{eyebrow}</span>
+
+        <h1
           className={cn(
-            "px-6 md:px-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-16 pt-36 md:pt-44 max-w-3xl",
-            // With an aside under it on mobile, the copy stops short so the two
-            // read as one block rather than two stacked slabs.
-            aside ? "pb-10 lg:pb-28" : "pb-20 md:pb-28",
+            "mt-5 font-heading font-bold tracking-tight text-ink text-[2.1rem] leading-[1.1] md:text-[3.25rem] md:leading-[1.06]",
+            centered ? "max-w-2xl mx-auto" : "max-w-2xl",
           )}
         >
-          <span className="label-caps block font-sans text-accent">{eyebrow}</span>
+          {headline}
+          {headlineAccent ? (
+            <>
+              {" "}
+              {/* Peach is the accent, but peach *type* on off-white is about
+                  1.4:1 — unreadable. So the phrase stays teal and the peach
+                  does its work as the rule under it. */}
+              <span className="text-primary underline decoration-accent decoration-[0.14em] underline-offset-[0.16em]">
+                {headlineAccent}
+              </span>
+            </>
+          ) : null}
+        </h1>
 
-          <h1 className="mt-6 font-heading font-bold tracking-tight text-[2.6rem] leading-[1.06] md:text-6xl md:leading-[1.04]">
-            {headline}
-            {headlineAccent ? (
-              <>
-                {" "}
-                <span className="text-accent">{headlineAccent}</span>
-              </>
-            ) : null}
-          </h1>
+        <p
+          className={cn(
+            "mt-6 font-sans text-[17px] md:text-lg leading-relaxed text-body max-w-xl",
+            centered && "mx-auto",
+          )}
+        >
+          {sub}
+        </p>
 
-          <p className="mt-7 font-sans text-lg md:text-xl leading-relaxed text-white/85 max-w-xl">
-            {sub}
+        {(primaryCta || secondaryCta) && (
+          <div
+            className={cn(
+              "mt-9 flex flex-wrap items-center gap-x-7 gap-y-4",
+              centered && "justify-center",
+            )}
+          >
+            {primaryCta && (
+              <Button href={primaryCta.href} variant="primary">
+                {primaryCta.label}
+              </Button>
+            )}
+            {secondaryCta && (
+              <Button href={secondaryCta.href} variant="quiet">
+                {secondaryCta.label} &rarr;
+              </Button>
+            )}
+          </div>
+        )}
+
+        {footnote && (
+          <p className="mt-8 font-sans text-sm leading-relaxed text-body/70 max-w-xl">
+            {footnote}
           </p>
-
-          {(primaryCta || secondaryCta) && (
-            <div className="mt-10 flex flex-col sm:flex-row gap-3">
-              {primaryCta && (
-                <Button href={primaryCta.href} variant="peach">
-                  {primaryCta.label}
-                </Button>
-              )}
-              {secondaryCta && (
-                <Button href={secondaryCta.href} variant="outline">
-                  {secondaryCta.label}
-                </Button>
-              )}
-            </div>
-          )}
-
-          {footnote && (
-            <p className="mt-10 label-caps font-sans text-white/55">{footnote}</p>
-          )}
-
-          {children}
-        </div>
-
-        {aside && (
-          <div className="relative px-6 md:px-10 lg:pl-0 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pb-20 md:pb-28 lg:pt-44 flex items-center">
-            <div className="w-full max-w-xl lg:max-w-none">{aside}</div>
-          </div>
         )}
 
-        {image && (
-          <div className="relative min-h-[18rem] lg:min-h-full order-first lg:order-last">
-            <Image
-              src={image}
-              alt={imageAlt ?? ""}
-              fill
-              priority={priority}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-            {/* Blends the photo edge into the teal instead of a hard seam. */}
-            <div
-              className="absolute inset-0 lg:bg-gradient-to-r from-[#2b6064] via-transparent to-transparent"
-              aria-hidden
-            />
-          </div>
-        )}
+        {children}
       </div>
     </section>
   );

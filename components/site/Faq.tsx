@@ -1,6 +1,11 @@
 import { Eyebrow, Heading, Section } from "@/components/site/Section";
 import type { FaqItem } from "@/components/seo/FaqJsonLd";
 
+/**
+ * The FAQ block. Plain `<details>` so it works without JavaScript, and the
+ * same items the page hands to `FaqJsonLd`, so the structured data and the
+ * rendered copy can never disagree.
+ */
 export function Faq({
   items,
   eyebrow = "Common questions",
@@ -12,15 +17,13 @@ export function Faq({
 }) {
   return (
     <Section tone="sand">
-      <div className="max-w-3xl">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <Heading>{heading}</Heading>
-      </div>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <Heading>{heading}</Heading>
 
-      <div className="mt-12 max-w-3xl divide-y divide-primary/10 border-y border-primary/10">
+      <div className="mt-10 divide-y divide-primary/15 border-y border-primary/15">
         {items.map((item) => (
           <details key={item.q} className="group py-5">
-            <summary className="flex items-start justify-between gap-6 cursor-pointer list-none font-heading font-semibold text-lg text-ink marker:hidden">
+            <summary className="flex items-start justify-between gap-6 cursor-pointer list-none font-heading font-semibold text-[17px] text-ink marker:hidden">
               {item.q}
               <span
                 aria-hidden

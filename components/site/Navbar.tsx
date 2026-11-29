@@ -7,17 +7,20 @@ import { cn } from "@/lib/cn";
 import { Logo } from "@/components/brand/Logo";
 import { navLinks, type NavLink } from "@/lib/nav";
 
+/**
+ * A calm bar on the light ground — no floating pill, no teal behind it, and
+ * the teal logo throughout, because there is no dark hero left to sit on.
+ *
+ * Still exactly three items (see lib/nav.ts) and still the same mobile
+ * behaviour: Escape closes, body scroll locks, and it works at 375px.
+ */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
-  // The bar goes solid on scroll, and also while the mobile panel is open so
-  // the two read as one surface over the teal hero.
-  const solid = scrolled || mobileOpen;
-
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 80);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
     handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -81,53 +84,43 @@ export function Navbar() {
     );
 
   return (
-    <nav className="fixed top-4 inset-x-0 z-50 max-w-7xl mx-auto px-3 md:px-6">
-      {/* Scrim: dims the page and gives the expected tap-outside-to-close.
-          First child, so it paints behind the bar and panel. */}
+    <nav
+      className={cn(
+        "fixed top-0 inset-x-0 z-50 bg-background transition-shadow duration-200",
+        scrolled || mobileOpen ? "border-b border-primary/10" : "border-b border-transparent",
+      )}
+    >
+      {/* Scrim: dims the page and gives the expected tap-outside-to-close. */}
       <div
         onClick={closeMobile}
         aria-hidden
         className={cn(
-          "lg:hidden fixed inset-0 bg-ink/50 transition-opacity duration-300",
+          "lg:hidden fixed inset-0 bg-ink/40 transition-opacity duration-300",
           mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none",
         )}
       />
 
-      <div
-        className={cn(
-          "relative flex items-center justify-between gap-4 px-5 md:px-6 py-3 rounded-full transition-all duration-500",
-          // Opaque while the panel is open, otherwise the scrim behind the bar
-          // shows through the translucent fill and greys it against the panel.
-          mobileOpen
-            ? "bg-background border border-primary/10 shadow-sm"
-            : scrolled
-              ? "bg-background/90 backdrop-blur-xl border border-primary/10 shadow-sm"
-              : "bg-transparent border border-transparent",
-        )}
-      >
+      <div className="relative max-w-5xl mx-auto px-6 md:px-8 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
           className="flex items-center shrink-0"
           aria-label="Salty Air — home"
           onClick={closeMobile}
         >
-          <Logo variant={solid ? "teal" : "white"} priority className="h-7 md:h-8" />
+          <Logo variant="teal" priority className="h-7" />
         </Link>
 
-        <div
-          className={cn(
-            "hidden lg:flex items-center gap-8 font-sans font-medium text-sm",
-            solid ? "text-ink" : "text-white",
+        <div className="hidden lg:flex items-center gap-8 font-sans font-medium text-sm text-ink">
+          {textLinks.map((link) =>
+            renderLink(link, "transition-colors hover:text-primary"),
           )}
-        >
-          {textLinks.map((link) => renderLink(link, "transition-colors hover:text-accent"))}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           {ctaLink &&
             renderLink(
               ctaLink,
-              "px-5 py-2.5 rounded-full bg-accent text-teal-deep font-sans font-semibold text-[13px] md:text-sm whitespace-nowrap transition-colors hover:bg-orange",
+              "rounded-xl bg-primary px-5 py-2.5 font-sans font-semibold text-[13px] md:text-sm text-white whitespace-nowrap transition-colors hover:bg-teal-deep",
             )}
 
           <button
@@ -136,10 +129,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className={cn(
-              "lg:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-full transition-colors",
-              solid ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/10",
-            )}
+            className="lg:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-primary transition-colors hover:bg-primary/5"
           >
             {/* Two bars that cross into an X when open. */}
             <span className="relative block w-5 h-4" aria-hidden>
@@ -164,17 +154,17 @@ export function Navbar() {
       <div
         id="mobile-menu"
         className={cn(
-          "lg:hidden relative mt-3 origin-top transition-all duration-300",
+          "lg:hidden relative origin-top transition-all duration-300",
           mobileOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-2 pointer-events-none invisible",
         )}
       >
-        <div className="rounded-3xl border border-primary/10 bg-background shadow-xl p-3">
+        <div className="border-t border-primary/10 bg-background px-4 py-3 shadow-sm">
           {navLinks.map((link) =>
             renderLink(
               link,
-              "block rounded-2xl px-4 py-3 font-sans font-medium text-base text-ink hover:bg-primary/5 transition-colors",
+              "block rounded-xl px-4 py-3 font-sans font-medium text-base text-ink hover:bg-primary/5 transition-colors",
             ),
           )}
         </div>
