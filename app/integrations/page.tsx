@@ -222,7 +222,7 @@ export default function BackOfficePage() {
                 key={mode.title}
                 className="border-t border-primary/15 py-7 first:pt-0 first:border-t-0"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-xl text-ink">
@@ -267,7 +267,7 @@ export default function BackOfficePage() {
                 key={step.label}
                 className="rounded-2xl border border-primary/15 bg-white p-7"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {step.label}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-lg text-ink">
@@ -328,7 +328,7 @@ export default function BackOfficePage() {
                 key={stage.label}
                 className="rounded-2xl border border-primary/15 bg-white p-7"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {stage.label}
                 </span>
                 <h4 className="mt-2 font-heading font-bold text-lg text-ink">

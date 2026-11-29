@@ -22,7 +22,7 @@ export function Footer() {
           <div>
             <Logo variant="teal" large className="h-9 mb-5" />
             <p className="font-heading font-semibold text-[17px] leading-snug text-ink">
-              {words.join(" ")} <span className="text-burnt">{lastWord}</span>
+              {words.join(" ")} <span className="text-primary">{lastWord}</span>
             </p>
             <p className="mt-4 font-sans text-sm leading-relaxed text-body">
               An AI back office and the marketing that feeds it, for trades,
@@ -38,7 +38,7 @@ export function Footer() {
 
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h2 className="label-caps font-sans text-body/60">{col.title}</h2>
+              <h2 className="label-caps font-sans text-body">{col.title}</h2>
               <ul className="mt-5 flex flex-col gap-3 font-sans text-sm text-body">
                 {col.links.map((link) => {
                   const external = link.href.startsWith("http");
@@ -68,7 +68,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-primary/10 pt-7 flex flex-col md:flex-row items-center justify-between gap-4 label-caps font-sans text-body/60">
+        <div className="border-t border-primary/10 pt-7 flex flex-col md:flex-row items-center justify-between gap-4 label-caps font-sans text-body">
           <p>
             Salty Air Co. <span className="mx-2 text-primary/25">|</span> © {year}
           </p>

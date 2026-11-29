@@ -47,7 +47,7 @@ export function PageHero({
           centered && "text-center",
         )}
       >
-        <span className="label-caps block font-sans text-primary/70">{eyebrow}</span>
+        <span className="label-caps block font-sans text-primary">{eyebrow}</span>
 
         <h1
           className={cn(
@@ -102,7 +102,7 @@ export function PageHero({
         )}
 
         {footnote && (
-          <p className="mt-8 font-sans text-sm leading-relaxed text-body/70 max-w-xl">
+          <p className="mt-8 font-sans text-sm leading-relaxed text-body max-w-xl">
             {footnote}
           </p>
         )}

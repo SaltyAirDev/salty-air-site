@@ -30,7 +30,7 @@ const variants: Record<Variant, { light: string; teal: string }> = {
   quiet: {
     light:
       "inline-flex items-center font-sans font-semibold text-[15px] text-primary underline decoration-primary/30 decoration-1 underline-offset-4 transition-colors hover:decoration-primary",
-    teal: "inline-flex items-center font-sans font-semibold text-[15px] text-accent underline decoration-accent/40 decoration-1 underline-offset-4 transition-colors hover:decoration-accent",
+    teal: "inline-flex items-center font-sans font-semibold text-[15px] text-white underline decoration-accent decoration-1 underline-offset-4 transition-colors hover:decoration-white",
   },
 };
 

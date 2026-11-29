@@ -68,7 +68,7 @@ export default function OtherWorkPage() {
           </div>
         </div>
 
-        <p className="mt-10 font-sans text-[15px] leading-relaxed text-body/80">
+        <p className="mt-10 font-sans text-[15px] leading-relaxed text-body">
           Everything else on this site — the pricing, the case study, the trade
           and construction pages — describes that work. If you’re here for
           one of the two above, email{" "}

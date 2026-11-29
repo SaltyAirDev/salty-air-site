@@ -157,7 +157,7 @@ export default function AboutPage() {
               key={step.t}
               className="border-t border-primary/15 py-6 first:pt-0 first:border-t-0"
             >
-              <span className="label-caps font-sans text-primary/60">
+              <span className="label-caps font-sans text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-2 font-heading font-bold text-lg text-ink">
@@ -196,7 +196,7 @@ export default function AboutPage() {
               key={pillar.title}
               className="border-t border-primary/15 py-6 first:pt-0 first:border-t-0"
             >
-              <span className="label-caps font-sans text-primary/60">
+              <span className="label-caps font-sans text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-2 font-heading font-bold text-lg text-ink">

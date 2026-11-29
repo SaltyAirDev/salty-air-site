@@ -219,7 +219,7 @@ export default function AuditPage() {
           <ol className="mt-12 flex flex-col divide-y divide-primary/15 border-y border-primary/15">
             {auditDeliverables.map((item, i) => (
               <li key={item.title} className="py-6">
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-lg text-ink">
@@ -259,7 +259,7 @@ export default function AuditPage() {
                 key={step.title}
                 className="border-t border-primary/15 py-6 first:pt-0 first:border-t-0"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-lg text-ink">
@@ -284,7 +284,7 @@ export default function AuditPage() {
                 key={audience.label}
                 className="flex flex-col rounded-2xl border border-primary/15 bg-white p-7"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {audience.label}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-lg text-ink">
@@ -326,7 +326,7 @@ export default function AuditPage() {
               <h3 className="font-heading font-bold text-lg text-teal-deep">
                 Most owners call us when
               </h3>
-              <ul className="mt-3 flex flex-col gap-2.5 font-sans text-[15px] leading-relaxed text-teal-deep/90">
+              <ul className="mt-3 flex flex-col gap-2.5 font-sans text-[15px] leading-relaxed text-teal-deep">
                 <li>You just bought a new platform and it is not landing</li>
                 <li>
                   You opened another office and nothing scaled with it

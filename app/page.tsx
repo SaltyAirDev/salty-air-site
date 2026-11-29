@@ -206,7 +206,7 @@ export default function Home() {
                 key={step.title}
                 className="border-t border-primary/15 py-7 first:pt-0 first:border-t-0"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-xl text-ink">
@@ -233,7 +233,7 @@ export default function Home() {
           <ol className="mt-10 flex flex-col divide-y divide-primary/15 border-y border-primary/15">
             {auditDeliverables.map((item, i) => (
               <li key={item.title} className="flex items-baseline gap-4 py-4">
-                <span className="label-caps shrink-0 font-sans text-primary/60">
+                <span className="label-caps shrink-0 font-sans text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-sans text-[15px] leading-snug text-ink">

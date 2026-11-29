@@ -110,7 +110,7 @@ export function ContactForm({ turnstileSiteKey }: Props) {
 
   const inputClass =
     "w-full bg-white border border-primary/20 rounded-xl px-4 py-3 font-sans text-[15px] text-ink placeholder:text-body/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors";
-  const labelClass = "label-caps block font-sans text-body/70 mb-2";
+  const labelClass = "label-caps block font-sans text-body mb-2";
 
   const awaitingCheck = Boolean(turnstileSiteKey) && !token;
 
@@ -258,7 +258,7 @@ export function ContactForm({ turnstileSiteKey }: Props) {
             className="max-w-sm"
           />
           {checkUnavailable && (
-            <p className="mt-3 font-sans text-sm text-burnt">
+            <p className="mt-3 rounded-lg border-l-2 border-burnt bg-burnt/10 px-3 py-2 font-sans text-sm text-ink">
               The check couldn’t load — an ad blocker or network filter
               is the usual cause. Email us at{" "}
               <a href={`mailto:${EMAIL}`} className="underline">
@@ -271,7 +271,10 @@ export function ContactForm({ turnstileSiteKey }: Props) {
       )}
 
       {status === "error" && (
-        <p role="alert" className="md:col-span-2 font-sans text-sm text-burnt">
+        <p
+          role="alert"
+          className="md:col-span-2 rounded-lg border-l-2 border-burnt bg-burnt/10 px-3 py-2 font-sans text-sm text-ink"
+        >
           {errorMsg}
         </p>
       )}
@@ -285,7 +288,7 @@ export function ContactForm({ turnstileSiteKey }: Props) {
           {status === "sending" ? "Sending…" : "Send inquiry"}
         </button>
         {awaitingCheck && !checkUnavailable && (
-          <p className="mt-3 font-sans text-sm text-body/70">
+          <p className="mt-3 font-sans text-sm text-body">
             Finish the quick check above and the button turns on.
           </p>
         )}

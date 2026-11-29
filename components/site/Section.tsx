@@ -49,7 +49,7 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <span className={cn("label-caps block font-sans text-primary/70", className)}>
+    <span className={cn("label-caps block font-sans text-primary", className)}>
       {children}
     </span>
   );

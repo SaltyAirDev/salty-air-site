@@ -13,8 +13,8 @@
 export function PlaceholderCard({ children }: { children: string }) {
   return (
     <div className="rounded-2xl border border-dashed border-primary/30 bg-background px-6 py-7">
-      <p className="font-sans text-[15px] leading-relaxed text-body/60">
-        <span className="font-semibold text-body/70">[placeholder]</span> {children}
+      <p className="font-sans text-[15px] leading-relaxed text-body">
+        <span className="font-semibold text-body">[placeholder]</span> {children}
       </p>
     </div>
   );

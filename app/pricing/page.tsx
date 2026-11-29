@@ -89,7 +89,7 @@ export default function PricingPage() {
           <ol className="mt-12 flex flex-col divide-y divide-primary/15 border-y border-primary/15">
             {offers.map((offer) => (
               <li key={offer.name} className="py-8">
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {offer.badge}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-xl text-ink">
@@ -107,7 +107,7 @@ export default function PricingPage() {
                 >
                   {offer.price}
                 </p>
-                <p className="mt-1 label-caps font-sans text-body/60">
+                <p className="mt-1 label-caps font-sans text-body">
                   {offer.period}
                 </p>
                 <p className="mt-4 font-sans text-[15px] leading-relaxed text-body">
@@ -125,7 +125,7 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 {offer.note && (
-                  <p className="mt-4 font-sans text-sm leading-relaxed text-body/70">
+                  <p className="mt-4 font-sans text-sm leading-relaxed text-body">
                     {offer.note}
                   </p>
                 )}
@@ -138,7 +138,7 @@ export default function PricingPage() {
             ))}
           </ol>
 
-          <p className="mt-8 font-sans text-[15px] leading-relaxed text-body/80">
+          <p className="mt-8 font-sans text-[15px] leading-relaxed text-body">
             That is the entire price list: {AUDIT_PRICE} for the audit, and
             “{QUOTED_AFTER_AUDIT.toLowerCase()}” for everything
             else. There is no setup fee, no tiered monthly table, and no
@@ -169,7 +169,7 @@ export default function PricingPage() {
                 key={step.t}
                 className="border-t border-primary/15 py-6 first:pt-0 first:border-t-0"
               >
-                <span className="label-caps font-sans text-primary/60">
+                <span className="label-caps font-sans text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-heading font-bold text-lg text-ink">

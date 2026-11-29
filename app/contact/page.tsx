@@ -80,7 +80,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h2 className="label-caps font-sans text-body/60">Email</h2>
+              <h2 className="label-caps font-sans text-body">Email</h2>
               <a
                 href={`mailto:${EMAIL}`}
                 className="mt-2 inline-block font-sans text-[15px] text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"

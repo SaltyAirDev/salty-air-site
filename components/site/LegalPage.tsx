@@ -26,7 +26,7 @@ export function LegalPage({
       <PageHero eyebrow={SLOGAN} headline={title} sub={intro} />
 
       <Section tone="rule" innerClassName="max-w-2xl">
-        <p className="label-caps font-sans text-body/60">
+        <p className="label-caps font-sans text-body">
           Last updated {updated}
         </p>
 
